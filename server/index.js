@@ -1,11 +1,14 @@
 ﻿import express from 'express';
 import {createServer as createViteServer} from 'vite';
-import {mkdir, appendFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {createRsvpStore} from './storage.js';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {validateRsvp} from './validation.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+if(existsSync(path.join(root,'.env')))process.loadEnvFile(path.join(root,'.env'));
+const saveRsvp=createRsvpStore({root});
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({limit:'8kb'}));
@@ -17,7 +20,7 @@ app.post('/api/rsvp', async (req,res,next)=>{
   if(++rate.count>10)return res.status(429).json({error:'Bạn đã gửi nhiều lần. Vui lòng thử lại sau một phút.'});
   const result=validateRsvp(req.body);
   if(result.error)return res.status(400).json({error:result.error});
-  try{await mkdir(path.join(root,'server/data'),{recursive:true});await appendFile(path.join(root,'server/data/rsvps.jsonl'),JSON.stringify({id:randomUUID(),createdAt:new Date().toISOString(),...result.value})+'\n','utf8');res.status(201).json({message:result.value.attendance==='yes'?'Mình đã ghi nhận lời hẹn. Hẹn gặp bạn trong ngày đặc biệt nhé!':'Mình đã nhận được lời nhắn. Cảm ơn bạn đã dành tình cảm cho mình!'})}catch(err){next(err)}
+  try{await saveRsvp({id:randomUUID(),createdAt:new Date().toISOString(),...result.value});res.status(201).json({message:result.value.attendance==='yes'?'Mình đã ghi nhận lời hẹn. Hẹn gặp bạn trong ngày đặc biệt nhé!':'Mình đã nhận được lời nhắn. Cảm ơn bạn đã dành tình cảm cho mình!'})}catch(err){next(err)}
 });
 app.use('/api',(_req,res)=>res.status(404).json({error:'Không tìm thấy API.'}));
 if(process.argv.includes('--production')){app.use(express.static(path.join(root,'dist')));app.get('*',(_req,res)=>res.sendFile(path.join(root,'dist/index.html')))}else{const vite=await createViteServer({root,server:{middlewareMode:true},appType:'spa'});app.use(vite.middlewares)}
