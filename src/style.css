@@ -63,3 +63,765 @@ input,select,textarea{min-width:0;max-width:100%}
   label{line-height:1.6}
   .success{padding:20px 0}
 }
+
+/* Thiết kế thiệp mời: nền giấy, khung thiệp trung tâm và các phần nội dung dạng card. */
+:root {
+  background: #eee6d7;
+  color: #3d3930;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff66 0 1px, transparent 1px 100%),
+    radial-gradient(circle at 80% 70%, #c9b99b33 0 1px, transparent 1px 100%),
+    #eee6d7;
+  background-size: 24px 24px, 31px 31px, auto;
+}
+
+nav {
+  height: 78px;
+  padding: 0 max(6%, calc((100vw - 1180px) / 2));
+  background: #eee6d7;
+  color: #4d483d;
+  border-bottom: 1px solid #cdbd9e;
+}
+
+nav .brand { color: #725b36; }
+nav .brand span { border-color: #b8a47e; }
+.nav-link { color: #725b36; border-color: #a78953; }
+
+.hero {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 70px 7% 82px;
+  background: transparent;
+  color: #413b31;
+  text-align: center;
+}
+
+.hero-copy { order: 2; max-width: 650px; }
+.hero-copy .eyebrow { color: #987945; }
+.hero h1 { margin: 12px 0 20px; font-size: clamp(38px, 5vw, 64px); }
+.hero h1 em { color: #9c783d; }
+.hero .intro, .hero .school { color: #756c5c; }
+.graduate { color: #5d4930; }
+.hero-date { color: #7a6d58; }
+
+.invitation {
+  order: 1;
+  width: min(100%, 560px);
+  max-width: 560px;
+  padding: 22px;
+  transform: rotate(0);
+  background: #fffaf0;
+  border: 1px solid #c4a872;
+  box-shadow: 0 20px 0 #d4c4a633, 0 28px 60px #7e6b4a33;
+}
+
+.invitation::before,
+.invitation::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  border: 1px solid #d8c69c;
+}
+
+.invitation::after {
+  inset: 15px;
+  border: 0;
+  border-top: 1px solid #e8dcc3;
+  border-bottom: 1px solid #e8dcc3;
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 520px;
+  padding: 48px 28px 38px;
+  border: 0;
+}
+
+.card-inner .eyebrow { color: #947542; letter-spacing: 4px; }
+.card-inner svg { color: #ae8750; width: 180px; margin: 16px auto 4px; }
+.card-title { color: #59472f; font-size: clamp(38px, 6vw, 56px); }
+.card-rule { background: #b99a60; width: 76px; }
+.card-name { color: #815f34; font-size: 29px; }
+.card-date { color: #6e604a; font-weight: 600; }
+.card-note { color: #8a7b61; font-size: 13px; }
+.seal { color: #a27c43; border-color: #b99a60; }
+.spark { color: #b08a50; }
+
+.ticker {
+  background: #9e7a43;
+  color: #fff8e8;
+  padding: 18px 7%;
+  letter-spacing: 1.5px;
+}
+
+.section {
+  width: min(100% - 12%, 1080px);
+  margin: 34px auto;
+  padding: 68px clamp(24px, 7vw, 88px);
+  background: #fffaf0;
+  border: 1px solid #d8c9ac;
+  box-shadow: 0 12px 30px #806c4930;
+}
+
+.letter { max-width: 900px; }
+.letter .eyebrow, .details .eyebrow, .rsvp .eyebrow { color: #987945; }
+.letter>p:not(.eyebrow), .info p, .rsvp>div>p:not(.eyebrow) { color: #756d60; }
+.details { background: #f7f0e3; }
+.info article { border-color: #d7c9b0; }
+.info article>span { color: #987945; }
+.rsvp { background: #ede1ca; }
+.form-card { background: #fffaf0; border-color: #d6c49f; }
+
+footer {
+  margin-top: 60px;
+  background: #59482f;
+  color: #eadfc8;
+}
+
+.demo { background: #725b36; }
+
+@media (max-width: 800px) {
+  .hero { padding-top: 42px; }
+  .invitation { width: calc(100% - 24px); }
+  .card-inner { min-height: 470px; }
+  .section { width: calc(100% - 10%); }
+}
+
+/* Chế độ lật từng mặt thiệp, thay cho việc kéo dài toàn bộ trang. */
+.invitation-book {
+  position: relative;
+  display: grid;
+  min-height: calc(100vh - 78px);
+  overflow: hidden;
+  perspective: 1600px;
+  padding: 34px 0 76px;
+}
+
+.invitation-book .page-panel {
+  grid-area: 1 / 1;
+  width: min(100% - 12%, 980px);
+  height: min(680px, calc(100vh - 145px));
+  min-height: 560px;
+  margin: 0 auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  border: 1px solid #d1bd97;
+  border-left: 10px double #b89a62;
+  border-radius: 3px 10px 10px 3px;
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    #c9b98b20 32px,
+    transparent 33px
+  );
+  box-shadow: 12px 16px 0 #c0aa7d40, 0 24px 50px #806c4938;
+  transition: transform .88s cubic-bezier(.2, .75, .2, 1), opacity .5s ease;
+  will-change: transform;
+}
+
+.invitation-book .hero.page-panel {
+  width: min(100% - 12%, 980px);
+  height: min(680px, calc(100vh - 145px));
+  min-height: 560px;
+  overflow: hidden;
+  margin: 0 auto;
+  background-color: #f7f0e3;
+}
+
+.invitation-book .page-0 {
+  transform: translateX(calc((0 - var(--page)) * 100%)) rotateY(calc((0 - var(--page)) * 68deg));
+}
+
+.invitation-book .page-1 {
+  transform: translateX(calc((1 - var(--page)) * 100%)) rotateY(calc((1 - var(--page)) * 68deg));
+}
+
+.invitation-book .page-2 {
+  transform: translateX(calc((2 - var(--page)) * 100%)) rotateY(calc((2 - var(--page)) * 68deg));
+}
+
+.invitation-book .page-3 {
+  transform: translateX(calc((3 - var(--page)) * 100%)) rotateY(calc((3 - var(--page)) * 68deg));
+}
+
+.page-ribbon { display: none; }
+
+.page-controls {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transform: translateX(-50%);
+  color: #725b36;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.page-controls b { font-weight: 700; }
+.page-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #b99a60;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #725b36;
+  font-size: 20px;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.page-arrow:hover:not(:disabled) { background: #9e7a43; color: #fffaf0; }
+.page-arrow:disabled { opacity: .35; cursor: default; }
+
+@media (max-width: 800px) {
+  .invitation-book { min-height: calc(100vh - 24px); padding-top: 18px; }
+  .invitation-book .page-panel,
+  .invitation-book .hero.page-panel {
+    width: calc(100% - 10%);
+    height: calc(100vh - 115px);
+    min-height: 540px;
+  }
+  .invitation-book .section { width: calc(100% - 10%); }
+  .page-controls { bottom: 12px; gap: 12px; }
+  .page-arrow { width: 38px; height: 38px; }
+}
+
+/* Tờ giấy thật: các trang nằm chồng lên nhau và lật quanh gáy trái. */
+.invitation-book .page-panel,
+.invitation-book .hero.page-panel {
+  transform-origin: left center;
+  border: 0;
+  border-left: 2px solid #b79a68;
+  border-radius: 0 4px 4px 0;
+  background-color: #fffdf5;
+  background-image:
+    linear-gradient(to right, #b99c6b1c 0 1px, transparent 1px 100%),
+    repeating-linear-gradient(to bottom, transparent 0 31px, #c5b58f26 32px, transparent 33px);
+  box-shadow: 8px 10px 18px #735d3926;
+  transition: transform .95s cubic-bezier(.45, .05, .2, 1);
+}
+
+.invitation-book .hero.page-panel {
+  background-color: #fffdf5;
+}
+
+.invitation-book .invitation {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.invitation-book .invitation::before,
+.invitation-book .invitation::after {
+  display: none;
+}
+
+.invitation-book .card-inner {
+  min-height: 0;
+  padding: 30px 28px 24px;
+}
+
+.invitation-book .spark { display: none; }
+
+/* Giữ nội dung nằm gọn trong đúng một mặt giấy. */
+.invitation-book .section {
+  padding: clamp(28px, 5vw, 62px) clamp(22px, 7vw, 82px);
+}
+
+.invitation-book .rsvp {
+  align-items: center;
+  gap: clamp(24px, 6vw, 68px);
+}
+
+.invitation-book .form-card {
+  padding: clamp(18px, 3vw, 34px);
+}
+
+.invitation-book .form-card h3 { margin-bottom: 14px; }
+.invitation-book label { margin-bottom: 10px; }
+.invitation-book input,
+.invitation-book select,
+.invitation-book textarea {
+  margin-top: 5px;
+  padding: 9px 11px;
+}
+
+.invitation-book textarea { min-height: 52px; }
+
+@media (max-height: 760px) and (min-width: 801px) {
+  .invitation-book .page-panel,
+  .invitation-book .hero.page-panel {
+    height: calc(100vh - 125px);
+    min-height: 0;
+  }
+
+  .invitation-book .section { padding-top: 24px; padding-bottom: 24px; }
+  .invitation-book .section h2 { margin-top: 8px; margin-bottom: 14px; }
+  .invitation-book .countdown { margin: 16px 0; }
+  .invitation-book .small-flower { margin-top: 15px; }
+}
+
+@media (max-width: 800px) {
+  .invitation-book .page-panel,
+  .invitation-book .hero.page-panel {
+    height: calc(100vh - 115px);
+    min-height: 0;
+  }
+
+  .invitation-book .card-inner { padding: 22px 18px; }
+  .invitation-book .section { padding: 24px 20px; }
+  .invitation-book .section h2 { margin: 8px 0 14px; }
+  .invitation-book .countdown { margin: 14px 0; }
+  .invitation-book .countdown strong { font-size: 30px; }
+  .invitation-book .small-flower { display: none; }
+  .invitation-book .form-card { padding: 16px; }
+  .invitation-book .form-card h3 { font-size: 20px; margin-bottom: 10px; }
+  .invitation-book label { margin-bottom: 7px; line-height: 1.3; }
+  .invitation-book input,
+  .invitation-book select,
+  .invitation-book textarea { min-height: 36px; padding: 6px 9px; }
+  .invitation-book textarea { height: 44px; }
+}
+
+/* Mobile: dùng toàn bộ chiều rộng, không tràn ngang và nút đủ lớn để chạm. */
+@media (max-width: 600px) {
+  html, body, #root { max-width: 100%; overflow-x: hidden; }
+
+  .invitation-book {
+    min-height: calc(100svh - 8px);
+    height: calc(100svh - 8px);
+    padding: 10px 0 62px;
+  }
+
+  .invitation-book .page-panel,
+  .invitation-book .hero.page-panel {
+    width: calc(100% - 24px);
+    height: calc(100svh - 92px);
+    border-left-width: 3px;
+    box-shadow: 4px 7px 12px #735d3926;
+  }
+
+  .invitation-book .hero.page-panel {
+    display: flex;
+    gap: 12px;
+    padding: 18px 14px 24px;
+  }
+
+  .invitation-book .hero-copy { width: 100%; }
+  .invitation-book .hero h1 { font-size: clamp(32px, 9vw, 44px); margin: 8px 0 12px; }
+  .invitation-book .graduate { font-size: 23px; margin: 8px 0; }
+  .invitation-book .hero .intro,
+  .invitation-book .hero .school { font-size: 12px; line-height: 1.5; }
+  .invitation-book .button { min-height: 44px; padding: 10px 16px; }
+
+  .invitation-book .invitation { order: 1; }
+  .invitation-book .hero-copy { order: 2; }
+  .invitation-book .card-inner { padding: 8px 10px 12px; }
+  .invitation-book .card-inner svg { width: 110px; height: 78px; margin: 4px auto; }
+  .invitation-book .card-title { font-size: 32px; margin-bottom: 10px; }
+  .invitation-book .card-name { font-size: 22px; margin: 12px 0 7px; }
+  .invitation-book .card-note { margin-top: 12px; font-size: 11px; }
+
+  .invitation-book .section { padding: 20px 16px; }
+  .invitation-book .section h2 { font-size: clamp(27px, 8vw, 36px); }
+  .invitation-book .letter > p:not(.eyebrow),
+  .invitation-book .info p,
+  .invitation-book .rsvp > div > p:not(.eyebrow) { font-size: 13px; line-height: 1.55; }
+  .invitation-book .details { display: block; }
+  .invitation-book .info article { padding: 10px 0; }
+  .invitation-book .info article:first-child { padding-top: 0; }
+  .invitation-book .countdown { gap: 10px; }
+  .invitation-book .countdown > div { min-width: 40px; }
+  .invitation-book .countdown strong { font-size: 26px; }
+  .invitation-book .countdown span { font-size: 11px; margin-top: 3px; }
+  .invitation-book .rsvp { display: block; }
+  .invitation-book .rsvp > div:first-child { margin-bottom: 12px; }
+  .invitation-book .form-card { padding: 13px; }
+  .invitation-book .form-card h3 { font-size: 18px; }
+  .invitation-book label { font-size: 12px; }
+  .invitation-book input,
+  .invitation-book select,
+  .invitation-book textarea { font-size: 16px; }
+
+  .page-controls { bottom: 8px; font-size: 11px; }
+  .page-arrow { width: 40px; height: 40px; }
+}
+
+/* Trang đầu tối giản như mẫu thiệp. */
+.invitation-book .page-0 {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  padding: 30px 7%;
+  text-align: center;
+}
+
+.invitation-book .page-0 .invitation {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.invitation-book .page-0 .card-inner {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 20px 24px 30px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.invitation-book .page-0 .card-inner svg {
+  width: 190px;
+  height: 145px;
+  margin: 0 auto 12px;
+}
+
+.invitation-book .page-0 .card-title {
+  margin: 0 0 28px;
+  color: #55432f;
+  font-size: clamp(48px, 7vw, 78px);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.invitation-book .page-0 .card-rule {
+  width: 95px;
+  margin-bottom: 30px;
+}
+
+.invitation-book .page-0 .card-name {
+  margin: 0 0 18px;
+  color: #8a6538;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.invitation-book .page-0 .card-date {
+  color: #6c5d48;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 7px;
+}
+
+.invitation-book .page-0 .card-note {
+  margin: 28px 0 0;
+  color: #8c806b;
+  font-size: 15px;
+}
+
+.invitation-book .page-0 .invitation {
+  color: #55432f;
+}
+
+.invitation-book .page-0 .card-inner svg {
+  color: #ae8750;
+}
+
+@media (max-width: 600px) {
+  .invitation-book .page-0 { padding: 20px 12px; }
+  .invitation-book .page-0 .card-inner { padding: 16px 10px 22px; }
+  .invitation-book .page-0 .card-inner svg { width: 145px; height: 110px; margin-bottom: 8px; }
+  .invitation-book .page-0 .card-title {
+    font-size: clamp(38px, 11vw, 54px);
+    margin-bottom: 20px;
+    white-space: normal;
+  }
+  .invitation-book .page-0 .card-rule { margin-bottom: 22px; }
+  .invitation-book .page-0 .card-name { font-size: 26px; margin-bottom: 12px; }
+  .invitation-book .page-0 .card-date { font-size: 14px; letter-spacing: 4px; }
+  .invitation-book .page-0 .card-note { margin-top: 22px; font-size: 13px; }
+}
+
+/* Mặt 3: thông tin sự kiện gọn và dễ đọc trên điện thoại. */
+@media (max-width: 600px) {
+  .invitation-book .page-2 {
+    display: block;
+    padding: 20px 18px;
+  }
+
+  .invitation-book .page-2 > div:first-child {
+    text-align: center;
+  }
+
+  .invitation-book .page-2 h2 {
+    font-size: 30px;
+    margin: 6px 0 10px;
+  }
+
+  .invitation-book .page-2 .countdown {
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .invitation-book .page-2 .text-button {
+    min-height: 34px;
+    padding: 4px 0;
+  }
+
+  .invitation-book .page-2 .info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    margin-top: 12px;
+  }
+
+  .invitation-book .page-2 .info article,
+  .invitation-book .page-2 .info article:first-child {
+    min-width: 0;
+    padding: 9px 0;
+  }
+
+  .invitation-book .page-2 .info article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .invitation-book .page-2 .info h3 {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+
+  .invitation-book .page-2 .info p,
+  .invitation-book .page-2 .info a {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  /* Mặt 4: form RSVP compact, không bị cắt ở đáy màn hình. */
+  .invitation-book .page-3 {
+    display: block;
+    padding: 18px 15px;
+  }
+
+  .invitation-book .page-3 > div:first-child {
+    text-align: center;
+  }
+
+  .invitation-book .page-3 h2 {
+    font-size: 29px;
+    margin: 5px 0 7px;
+  }
+
+  .invitation-book .page-3 > div > p:not(.eyebrow) {
+    margin: 0 0 8px;
+  }
+
+  .invitation-book .page-3 .form-card {
+    margin: 0 auto;
+    max-width: 430px;
+    padding: 12px 14px;
+  }
+
+  .invitation-book .page-3 .form-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  .invitation-book .page-3 form label {
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+
+  .invitation-book .page-3 form input,
+  .invitation-book .page-3 form select,
+  .invitation-book .page-3 form textarea {
+    height: 34px;
+    min-height: 34px;
+    margin-top: 3px;
+    padding: 5px 8px;
+  }
+
+  .invitation-book .page-3 form textarea {
+    height: 38px;
+  }
+
+  .invitation-book .page-3 form .button {
+    min-height: 38px;
+    padding: 7px 12px;
+  }
+
+  .invitation-book .page-3 .privacy {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .invitation-book .page-2 .info {
+    display: block;
+  }
+
+  .invitation-book .page-2 .info article,
+  .invitation-book .page-2 .info article:first-child {
+    padding: 6px 0;
+  }
+
+  .invitation-book .page-3 .form-card {
+    padding: 10px;
+  }
+
+  .invitation-book .page-3 form label {
+    font-size: 10px;
+  }
+}
+
+/* Form RSVP theo phong cách tờ hồi đáp của thiệp. */
+.invitation-book .page-3 .form-card {
+  border: 1px solid #d8c59d;
+  border-radius: 2px;
+  background: #fffdf7;
+  box-shadow: 5px 7px 0 #c5ad7a35;
+}
+
+.invitation-book .page-3 .form-card h3 {
+  color: #604a2d;
+  text-align: center;
+}
+
+.invitation-book .page-3 form label {
+  color: #6f5b3d;
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+
+.invitation-book .page-3 form label > span {
+  color: #9a886d;
+  letter-spacing: 0;
+}
+
+.invitation-book .page-3 form input,
+.invitation-book .page-3 form select,
+.invitation-book .page-3 form textarea {
+  border: 1px solid #dfd1b5;
+  border-radius: 2px;
+  background: #fbf7ed;
+  color: #493c2c;
+  box-shadow: inset 0 1px 2px #8f78401a;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.invitation-book .page-3 form input::placeholder,
+.invitation-book .page-3 form textarea::placeholder {
+  color: #a69a86;
+}
+
+.invitation-book .page-3 form input:focus,
+.invitation-book .page-3 form select:focus,
+.invitation-book .page-3 form textarea:focus {
+  border-color: #af884b;
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px #c7a66b2b;
+  outline: 0;
+}
+
+.invitation-book .page-3 form select {
+  cursor: pointer;
+}
+
+.invitation-book .page-3 form textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.invitation-book .page-3 form .button {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: 0 3px 0 #a47b3e;
+  letter-spacing: .3px;
+}
+
+.invitation-book .page-3 form .button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #a47b3e;
+}
+
+.invitation-book .page-3 .privacy {
+  color: #95866d;
+}
+
+@media (max-width: 600px) {
+  .invitation-book .page-3 form textarea {
+    height: 50px;
+    min-height: 50px;
+  }
+}
+
+/* Nới nhẹ form sau khi bỏ trường số người tham dự. */
+.invitation-book .page-3 .form-card {
+  padding: 26px 30px;
+}
+
+.invitation-book .page-3 form label {
+  margin-bottom: 15px;
+}
+
+.invitation-book .page-3 form input,
+.invitation-book .page-3 form select,
+.invitation-book .page-3 form textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+.invitation-book .page-3 form textarea {
+  min-height: 82px;
+}
+
+@media (max-width: 600px) {
+  .invitation-book .page-3 .form-card {
+    width: 100%;
+    padding: 18px 20px;
+  }
+
+  .invitation-book .page-3 form label {
+    margin-bottom: 10px;
+  }
+
+  .invitation-book .page-3 form input,
+  .invitation-book .page-3 form select {
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+
+  .invitation-book .page-3 form textarea {
+    min-height: 58px;
+    height: 58px;
+  }
+}
+
+.invitation-book .page-2 .info article:nth-child(2) h3 {
+  max-width: 360px;
+  color: #624d31;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .invitation-book .page-2 .info article:nth-child(2) h3 {
+    max-width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+}
